@@ -9,6 +9,9 @@
 npm-debug.log
 yarn-error.log
 
+# Chaves e Senhas Sensíveis (SEGURANÇA)
+/src/environments/environment.ts
+
 # Cache do Angular (Arquivos temporários gigantes)
 /.angular/cache
 /.angular
