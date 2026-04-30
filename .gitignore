@@ -1,17 +1,25 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
-# Compiled output
+# Compilação e saídas do Angular
 /dist
 /tmp
 /out-tsc
 /bazel-out
 
-# Node
+# Dependências (O MAIS IMPORTANTE)
 /node_modules
 npm-debug.log
 yarn-error.log
 
-# IDEs and editors
+# Cache do Angular (Arquivos temporários gigantes)
+/.angular/cache
+/.angular
+.sass-cache/
+/coverage
+
+# Arquivos de Sistema Operacional
+.DS_Store
+Thumbs.db
+
+# Configurações de IDEs (Editores de código)
 .idea/
 .project
 .classpath
@@ -26,19 +34,10 @@ yarn-error.log
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
-!.vscode/mcp.json
 .history/*
 
-# Miscellaneous
-/.angular/cache
-.sass-cache/
+# Logs e Misc
 /connect.lock
-/coverage
 /libpeerconnection.log
 testem.log
 /typings
-__screenshots__/
-
-# System files
-.DS_Store
-Thumbs.db
