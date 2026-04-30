@@ -1,0 +1,26 @@
+<!-- 
+  HomeComponent (Smart/Container Component)
+  Sua única responsabilidade no HTML é encaixar os blocos como LEGO 
+  e passar/receber dados. 
+-->
+
+<app-home-hero 
+  [topCoins]="topCoins" 
+  [marketStats]="marketStats"
+  (explore)="scrollToChart()">
+</app-home-hero>
+
+<app-home-chart
+  [chartCoins]="chartCoins"
+  [selectedCoinId]="selectedCoinId"
+  [chartData]="chartData"
+  (selectCoin)="onCoinSelect($event)">
+</app-home-chart>
+
+<app-home-grid
+  [coins]="filteredCoins"
+  [searchTerm]="searchTerm"
+  (search)="onSearch($event)">
+</app-home-grid>
+
+<app-home-about></app-home-about>

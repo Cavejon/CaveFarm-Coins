@@ -1,0 +1,82 @@
+<section class="hero-section" id="hero">
+  <!-- Background effects -->
+  <div class="hero-glow hero-glow--left"></div>
+  <div class="hero-glow hero-glow--right"></div>
+  <div class="hero-grid-bg"></div>
+
+  <div class="hero-container">
+    <!-- Texto principal -->
+    <div class="hero-text animate-fade-up">
+      <span class="hero-badge animate-fade-up animate-fade-up-delay-1">
+        <span class="badge-dot"></span>
+        Crypto Dashboard
+      </span>
+
+      <h1 class="hero-title animate-fade-up animate-fade-up-delay-2">
+        Explore o Universo
+        <span class="gradient-text">Cripto</span>
+      </h1>
+
+      <p class="hero-desc animate-fade-up animate-fade-up-delay-3">
+        Acompanhe as principais criptomoedas do mercado.
+        Preços, gráficos e análises em um só lugar.
+      </p>
+
+      <button class="hero-cta animate-fade-up animate-fade-up-delay-4" (click)="onExploreClick()">
+        Explorar Mercado
+        <span class="cta-arrow">→</span>
+      </button>
+    </div>
+
+    <!-- Cards de moedas flutuantes -->
+    <div class="hero-coins">
+      <div
+        class="coin-hero-card"
+        *ngFor="let coin of topCoins; let i = index"
+        [style.animation-delay]="(i * 0.15 + 0.3) + 's'"
+      >
+        <div class="coin-hero-img-wrapper">
+          <img [src]="coin.image" [alt]="coin.name" class="coin-hero-img" />
+        </div>
+        <div class="coin-hero-info">
+          <span class="coin-hero-name">{{ coin.name }}</span>
+          <span class="coin-hero-symbol">{{ coin.symbol }}</span>
+        </div>
+        <div class="coin-hero-price">
+          <span class="price">{{ formatPrice(coin.current_price) }}</span>
+          <span
+            class="change"
+            [class.positive]="coin.price_change_percentage_24h > 0"
+            [class.negative]="coin.price_change_percentage_24h < 0"
+          >
+            {{ coin.price_change_percentage_24h > 0 ? '▲' : '▼' }}
+            {{ coin.price_change_percentage_24h > 0 ? '+' : '' }}{{ coin.price_change_percentage_24h.toFixed(2) }}%
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de estatísticas -->
+  <div class="hero-stats animate-fade-up animate-fade-up-delay-4" *ngIf="marketStats">
+    <div class="stat-item">
+      <span class="stat-label">Market Cap</span>
+      <span class="stat-value">{{ formatMarketCap(marketStats.total_market_cap) }}</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-label">Volume 24h</span>
+      <span class="stat-value">{{ formatMarketCap(marketStats.total_volume_24h) }}</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-label">Dominância BTC</span>
+      <span class="stat-value">{{ marketStats.btc_dominance }}%</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-label">Moedas Ativas</span>
+      <span class="stat-value">{{ marketStats.active_coins | number }}</span>
+    </div>
+  </div>
+</section>

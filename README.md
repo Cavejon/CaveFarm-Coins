@@ -1,59 +1,54 @@
-# Cavefarm
+# 🚀 CaveFarm — Crypto Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
+CaveFarm é um dashboard moderno e interativo para acompanhamento do mercado de criptomoedas em tempo real. Desenvolvido com foco em alta performance, UI/UX premium (estética Dark/Glassmorphism) e boas práticas de arquitetura Front-End.
 
-## Development server
+## ✨ Funcionalidades
 
-To start a local development server, run:
+- **Visão Geral do Mercado**: Dados globais atualizados (Market Cap, Volume 24h, Dominância do BTC).
+- **Gráficos Interativos**: Renderização do histórico de preços de 30 dias de forma customizada e de alta performance utilizando **HTML5 Canvas** puro.
+- **Destaque de Ativos**: Exibição das criptomoedas mais comercializadas do mercado em cards flutuantes.
+- **Busca em Tempo Real**: Filtro instantâneo no grid para encontrar qualquer criptomoeda pelo nome ou símbolo.
+- **Integração Real (Live Data)**: Consumo da API pública da [CoinCap](https://coincap.io/) utilizando RxJS e Observables para lidar com fluxos assíncronos.
 
-```bash
-ng serve
-```
+## 🛠️ Tecnologias Utilizadas
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **[Angular](https://angular.dev/)** (Standalone Components)
+- **TypeScript**
+- **RxJS** (Programação Reativa, Observables, Pipes, Maps)
+- **Tailwind CSS** / **SCSS** (Estilização responsiva e componentizada)
+- **HTML5 Canvas API**
 
-## Code scaffolding
+## 🏗️ Arquitetura do Projeto
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+O projeto foi refatorado e construído seguindo o rigoroso padrão **Smart Components vs. Presentational (Dumb) Components**:
 
-```bash
-ng generate component component-name
-```
+- **Smart Component (`HomeComponent`)**: Age como o "Gerente" da página. Responsável por lidar com injeção de dependências (`CryptoService`), gerenciar o estado da aplicação, realizar os *subscribes* nos fluxos de dados e distribuí-los pela tela.
+- **Dumb Components (`HomeHero`, `HomeChart`, `HomeGrid`, `HomeAbout`)**: Focados exclusivamente na camada de visualização. Recebem dados de forma reativa via `@Input()` e notificam o pai de ações do usuário via `@Output()`, tornando o código extremamente modular, reutilizável e fácil de dar manutenção.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🚀 Como executar o projeto localmente
 
-```bash
-ng generate --help
-```
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com/seu-usuario/cavefarm.git
+   cd cavefarm
+   ```
 
-## Building
+2. **Instale as dependências:**
+   ```bash
+   npm install
+   ```
 
-To build the project run:
+3. **Inicie o servidor de desenvolvimento:**
+   ```bash
+   npm start
+   # ou
+   ng serve
+   ```
 
-```bash
-ng build
-```
+4. Acesse no seu navegador: `http://localhost:4200`
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 👨‍💻 Autor
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Desenvolvido por **Pedro Lucas Cavejon**
+- [LinkedIn](https://www.linkedin.com/in/pedrolcavejon/)
+- [GitHub](https://github.com/Cavejon)

@@ -1,0 +1,331 @@
+/* ── Variáveis locais ── */
+$purple: #7c3aed;
+$purple-dark: #6d28d9;
+$purple-light: #a78bfa;
+$purple-glow: rgba(124, 58, 237, 0.15);
+$bg-dark: #0f0a1a;
+$bg-card: #1a1230;
+$bg-card-hover: #231a3d;
+$text-primary: #faf8ff;
+$text-muted: rgba(255, 255, 255, 0.55);
+$border-subtle: rgba(124, 58, 237, 0.15);
+$radius-lg: 20px;
+
+/* =======================================
+   BLOCO 1 — HERO
+   ======================================= */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6rem 2rem 2rem;
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(120px);
+
+  &--left {
+    width: 500px;
+    height: 500px;
+    top: -10%;
+    left: -5%;
+    background: rgba(124, 58, 237, 0.18);
+  }
+
+  &--right {
+    width: 400px;
+    height: 400px;
+    bottom: 10%;
+    right: -5%;
+    background: rgba(245, 166, 35, 0.12);
+  }
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(124, 58, 237, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+/* ── Hero Text ── */
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: $purple-glow;
+  border: 1px solid $border-subtle;
+  color: $purple-light;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero-title {
+  font-family: var(--font-body);
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: $text-primary;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, $purple-light, $purple, #e879f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: $text-muted;
+  line-height: 1.7;
+  max-width: 440px;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: $purple;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.8rem 1.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(124, 58, 237, 0.4);
+  cursor: pointer;
+  width: fit-content;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(124, 58, 237, 0.5);
+    background: $purple-dark;
+  }
+
+  .cta-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    font-size: 0.85rem;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover .cta-arrow {
+    transform: translateX(3px);
+  }
+}
+
+/* ── Hero Coin Cards ── */
+.hero-coins {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+}
+
+.coin-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(26, 18, 48, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid $border-subtle;
+  border-radius: $radius-lg;
+  padding: 1.2rem 1.5rem;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeUp 0.6s ease forwards;
+  opacity: 0;
+
+  &:hover {
+    background: $bg-card-hover;
+    border-color: rgba(124, 58, 237, 0.35);
+    transform: translateX(-8px);
+    box-shadow: 0 12px 40px rgba(124, 58, 237, 0.15);
+  }
+}
+
+.coin-hero-img-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(124, 58, 237, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.coin-hero-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.coin-hero-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.coin-hero-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.coin-hero-symbol {
+  font-size: 0.75rem;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.coin-hero-price {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+
+  .price {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: $text-primary;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .change {
+    font-size: 0.78rem;
+    font-weight: 500;
+
+    &.positive { color: #4ade80; }
+    &.negative { color: #f87171; }
+  }
+}
+
+/* ── Hero Stats Bar ── */
+.hero-stats {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: 3rem auto 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background: rgba(26, 18, 48, 0.5);
+  backdrop-filter: blur(16px);
+  border: 1px solid $border-subtle;
+  border-radius: 999px;
+  padding: 1rem 2.5rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stat-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: $text-primary;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 32px;
+  background: $border-subtle;
+}
+
+/* Responsivo Hero */
+@media (max-width: 992px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+  .hero-text { align-items: center; }
+  .hero-desc { margin: 0 auto; }
+  .hero-coins { max-width: 480px; margin: 0 auto; }
+  
+  .hero-stats {
+    flex-wrap: wrap;
+    border-radius: $radius-lg;
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+  .stat-divider { display: none; }
+  .stat-item { min-width: 120px; }
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    padding: 5rem 1rem 1.5rem;
+  }
+}

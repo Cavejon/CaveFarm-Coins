@@ -1,0 +1,67 @@
+<section class="grid-section" id="coins">
+  <div class="section-container">
+    <!-- Header com busca -->
+    <div class="grid-header">
+      <div>
+        <h2 class="section-title">Todas as <span class="gradient-text">Moedas</span></h2>
+        <p class="section-desc">Explore a lista completa de criptomoedas disponíveis no mercado.</p>
+      </div>
+      <div class="search-box">
+        <svg
+          class="search-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.35-4.35" />
+        </svg>
+        <input
+          type="text"
+          placeholder="Buscar moeda..."
+          class="search-input"
+          [value]="searchTerm"
+          (input)="onSearchInput($event)"
+        />
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="coins-grid">
+      <div class="coin-card" *ngFor="let coin of coins">
+        <div class="coin-card-top">
+          <div class="coin-card-icon">
+            <img [src]="coin.image" [alt]="coin.name" />
+          </div>
+          <span
+            class="coin-card-change"
+            [class.positive]="coin.price_change_percentage_24h > 0"
+            [class.negative]="coin.price_change_percentage_24h < 0"
+          >
+            {{ coin.price_change_percentage_24h > 0 ? '+' : ''
+            }}{{ coin.price_change_percentage_24h.toFixed(2) }}%
+          </span>
+        </div>
+
+        <div class="coin-card-body">
+          <span class="coin-card-name">{{ coin.name }}</span>
+          <span class="coin-card-symbol">{{ coin.symbol }}</span>
+        </div>
+
+        <div class="coin-card-bottom">
+          <span class="coin-card-price">{{ formatPrice(coin.current_price) }}</span>
+          <span class="coin-card-mcap"
+            >Valor de Mercado: {{ formatMarketCap(coin.market_cap) }}</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Sem resultados -->
+    <div class="no-results" *ngIf="coins.length === 0">
+      <span class="no-results-icon">🔍</span>
+      <p>Nenhuma moeda encontrada para "{{ searchTerm }}"</p>
+    </div>
+  </div>
+</section>

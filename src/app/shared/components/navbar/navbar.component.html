@@ -1,0 +1,18 @@
+<nav class="navbar">
+  <a routerLink="/" class="nav-logo">CAVEFARM</a>
+
+  <div class="nav-links">
+    <button *ngFor="let item of menuItems" (click)="scrollTo(item.section)">
+      {{ item.label }}
+    </button>
+  </div>
+
+  <a
+    href="https://www.linkedin.com/in/pedrolcavejon/"
+    target="_blank"
+    rel="noopener"
+    class="nav-cta"
+  >
+    LinkedIn
+  </a>
+</nav>

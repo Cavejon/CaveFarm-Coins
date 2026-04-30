@@ -1,0 +1,32 @@
+<section class="chart-section" id="chart">
+  <div class="section-container">
+    <!-- Header -->
+    <div class="section-header">
+      <span class="section-badge">📊 Mercado em Tempo Real</span>
+      <h2 class="section-title">
+        Moedas Mais <span class="gradient-text">Comercializadas</span>
+      </h2>
+      <p class="section-desc">
+        O mercado de criptomoedas movimenta bilhões de dólares diariamente.
+        Acompanhe a variação de preço das principais moedas nos últimos 30 dias.
+      </p>
+    </div>
+
+    <!-- Seletor de moedas -->
+    <div class="chart-coin-tabs">
+      <button
+        *ngFor="let c of chartCoins"
+        class="chart-tab"
+        [class.active]="selectedCoinId === c.id"
+        (click)="onCoinSelect(c.id)"
+      >
+        {{ c.symbol }}
+      </button>
+    </div>
+
+    <!-- Gráfico -->
+    <div class="chart-wrapper">
+      <canvas #chartCanvas class="chart-canvas"></canvas>
+    </div>
+  </div>
+</section>

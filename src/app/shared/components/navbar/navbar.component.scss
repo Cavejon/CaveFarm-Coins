@@ -1,0 +1,28 @@
+/*
+  ==========================================
+  🧭 Navbar — Estilos
+  ==========================================
+
+  📚 CONCEITO: CSS Encapsulado
+
+  Tudo que escrevemos aqui SÓ afeta o navbar.html.
+  Mesmo se usarmos seletores genéricos como "a" ou "div",
+  o Angular adiciona automaticamente um atributo único
+  (ex: _ngcontent-abc-1) para isolar os estilos.
+
+  Com Tailwind, usamos classes utilitárias diretamente no HTML,
+  então esse arquivo geralmente fica mais limpo.
+  Mas é útil para animações e estilos mais complexos.
+*/
+
+/* Podemos adicionar estilos customizados aqui no futuro */
+:host {
+  /*
+    📚 :host → Seleciona o PRÓPRIO componente (a tag <app-navbar>).
+    É como estilizar a "caixa" do componente de fora.
+
+    display: block → Por padrão, componentes Angular são inline.
+    Precisamos colocar block para que ocupem a largura toda.
+  */
+  display: block;
+}
